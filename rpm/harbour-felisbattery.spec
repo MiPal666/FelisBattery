@@ -1,6 +1,6 @@
 Name:       harbour-felisbattery
 Summary:    Battery and charger diagnostics for Jolla Phone 2026
-Version:    0.1.3
+Version:    1.0.0
 Release:    1
 Group:      Qt/Qt
 License:    GPL-3.0-or-later

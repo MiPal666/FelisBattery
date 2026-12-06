@@ -4,6 +4,11 @@ FelisBattery is a small native Sailfish OS battery monitor and read-only chargin
 
 Although it runs without sandboxing, it only reads battery and charging information from the system and does not modify any settings or write to sysfs.
 
+## 1.0.0
+
+- Updated About page to the Felis application family style, with version, author, license and project links.
+- Battery monitoring and charging diagnostics are unchanged.
+
 ## 0.1.3
 
 - `Full capacity` renamed to `Reported full capacity`

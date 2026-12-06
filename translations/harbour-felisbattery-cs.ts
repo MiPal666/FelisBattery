@@ -8,6 +8,10 @@
         <translation>O aplikaci</translation>
     </message>
     <message>
+        <source>Version %1</source>
+        <translation>Verze %1</translation>
+    </message>
+    <message>
         <source>A simple battery monitor and charging diagnostic utility for Jolla Phone 2026.</source>
         <translation>Jednoduchý monitor baterie a diagnostická utilita nabíjení pro Jolla Phone 2026.</translation>
     </message>
@@ -18,6 +22,26 @@
     <message>
         <source>FelisBattery is read-only. It does not change charging controls or write to sysfs.</source>
         <translation>FelisBattery je pouze pro čtení. Nemění řízení nabíjení ani nic nezapisuje do sysfs.</translation>
+    </message>
+    <message>
+        <source>Created by Michal with the assistance of Klára (AI).</source>
+        <translation>Vytvořil Michal s pomocí Kláry (AI).</translation>
+    </message>
+    <message>
+        <source>License: %1</source>
+        <translation>Licence: %1</translation>
+    </message>
+    <message>
+        <source>Source code</source>
+        <translation>Zdrojový kód</translation>
+    </message>
+    <message>
+        <source>Felis applications website</source>
+        <translation>Web aplikací Felis</translation>
+    </message>
+    <message>
+        <source>Part of the Felis application family</source>
+        <translation>Součást rodiny aplikací Felis</translation>
     </message>
 </context>
 <context>
