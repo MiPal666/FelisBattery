@@ -88,6 +88,12 @@ The source/default language is English. Czech is provided in:
 
 The project uses SailfishApp i18n support (`CONFIG += sailfishapp_i18n`). Additional languages can be added by adding another `.ts` file to `TRANSLATIONS`.
 
+## Install via Harpoon
+
+Open [Harpoon](https://github.com/JuhaniLehtimaeki/Harpoon), choose **Scan QR code** and scan the code below to add the application and receive future updates from GitHub Releases. Alternatively, add the [repository URL](https://github.com/MiPal666/FelisBattery) manually.
+
+<img src="docs/harpoon-qr.svg" alt="Harpoon QR code for FelisBattery" width="222">
+
 ## Build
 
 ```sh
