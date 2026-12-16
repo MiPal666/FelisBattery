@@ -301,6 +301,10 @@
 <context>
     <name>TechnicalPage</name>
     <message>
+        <source>Refresh</source>
+        <translation>Refresh</translation>
+    </message>
+    <message>
         <location filename="../qml/pages/TechnicalPage.qml" line="14"/>
         <source>Copy short info</source>
         <translation type="unfinished"></translation>

@@ -33,6 +33,9 @@ DISTFILES += \
     rpm/harbour-felisbattery.changes \
     translations/*.ts \
     README.md \
+    tests/batterymonitor-test.pro \
+    tests/tst_batterymonitor.cpp \
+    docs/maintenance-1.0.1.md \
     LICENSE
 
 TRANSLATIONS += translations/harbour-felisbattery-cs.ts

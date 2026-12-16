@@ -241,6 +241,10 @@
 <context>
     <name>TechnicalPage</name>
     <message>
+        <source>Refresh</source>
+        <translation>Obnovit</translation>
+    </message>
+    <message>
         <source>Copy short info</source>
         <translation>Kopírovat stručné info</translation>
     </message>

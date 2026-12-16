@@ -45,7 +45,9 @@ BatteryMonitor::BatteryMonitor(QObject *parent, const QString &powerRoot)
     connect(&m_timer, &QTimer::timeout, this, &BatteryMonitor::refresh);
     if (auto *app = qobject_cast<QGuiApplication *>(QCoreApplication::instance())) {
         connect(app, &QGuiApplication::applicationStateChanged, this, &BatteryMonitor::updateInterval);
-        updateInterval(app->applicationState());
+        // The constructor performs exactly one initial read.
+        if (app->applicationState() != Qt::ApplicationSuspended)
+            m_timer.start(app->applicationState() == Qt::ApplicationActive ? 2000 : 10000);
     } else {
         m_timer.setInterval(2000);
         m_timer.start();
@@ -184,7 +186,11 @@ void BatteryMonitor::buildSummary(const SupplyData &battery,
 
     const qlonglong rawCapacity = integerValue(battery, QStringLiteral("CAPACITY"), -1);
     const int capacity = rawCapacity >= 0 && rawCapacity <= 100 ? static_cast<int>(rawCapacity) : -1;
-    const QString rawStatus = value(battery, QStringLiteral("STATUS"), QStringLiteral("Unknown"));
+    const QString rawStatus = value(battery, QStringLiteral("STATUS"), UNAVAILABLE);
+    const bool batteryStatusKnown = rawStatus.compare(QStringLiteral("Charging"), Qt::CaseInsensitive) == 0
+            || rawStatus.compare(QStringLiteral("Discharging"), Qt::CaseInsensitive) == 0
+            || rawStatus.compare(QStringLiteral("Full"), Qt::CaseInsensitive) == 0
+            || rawStatus.compare(QStringLiteral("Not charging"), Qt::CaseInsensitive) == 0;
     const double current = realValue(battery, QStringLiteral("CURRENT_NOW"), 1000000.0, MISSING);
     const double currentAvg = realValue(battery, QStringLiteral("CURRENT_AVG"), 1000000.0, MISSING);
     const double voltage = realValue(battery, QStringLiteral("VOLTAGE_NOW"), 1000000.0, MISSING);
@@ -248,11 +254,11 @@ void BatteryMonitor::buildSummary(const SupplyData &battery,
         chargingModeUi = tr("Charging");
         chargingModeExport = QStringLiteral("Charging");
         activePath = tr("Unknown");
-    } else if (sourceConnected) {
+    } else if (sourceConnected && batteryStatusKnown) {
         chargingModeUi = tr("Source connected, not charging");
         chargingModeExport = QStringLiteral("Source connected, not charging");
         activePath = QStringLiteral("—");
-    } else if (sourceKnown) {
+    } else if (sourceKnown && !sourceConnected) {
         chargingModeUi = tr("On battery");
         chargingModeExport = QStringLiteral("On battery");
         activePath = QStringLiteral("—");
@@ -321,7 +327,7 @@ void BatteryMonitor::buildSummary(const SupplyData &battery,
     QString coverStatus;
     if (batteryCharging)
         coverStatus = tr("Charging");
-    else if (sourceConnected)
+    else if (sourceConnected && batteryStatusKnown)
         coverStatus = tr("Connected / not charging");
     else if (rawStatus.compare(QStringLiteral("Discharging"), Qt::CaseInsensitive) == 0)
         coverStatus = tr("Discharging");
@@ -332,7 +338,7 @@ void BatteryMonitor::buildSummary(const SupplyData &battery,
 
     m_summary = s;
 
-    // Reports intentionally stay English/raw so they are useful on forums and in bug reports.
+    // Reports stay English and include only recognized status/type values.
     m_shortReport =
             QStringLiteral("Battery %1, %2\n"
                            "Battery: %3 / %4 / %5\n"
@@ -439,7 +445,7 @@ void BatteryMonitor::refresh()
     const SupplyData direct = readUevent(QStringLiteral("primary_dvchg"));
     const SupplyData master = readUevent(QStringLiteral("mtk-master-charger"));
 
-    m_jp2026Diagnostics = !primary.isEmpty() && !direct.isEmpty() && !master.isEmpty();
+    m_jp2026Diagnostics = !battery.isEmpty() && !primary.isEmpty() && !direct.isEmpty() && !master.isEmpty();
     buildSummary(battery, primary, direct, master);
     m_updatedText = QDateTime::currentDateTime().toString(QStringLiteral("yyyy-MM-dd HH:mm:ss"));
     emit dataChanged();

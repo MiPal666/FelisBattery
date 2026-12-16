@@ -107,6 +107,17 @@ Open [Harpoon](https://github.com/JuhaniLehtimaeki/Harpoon), choose **Scan QR co
 sfdk config target=SailfishOS-5.1.0.11-aarch64
 sfdk build
 ```
+## Regression tests
+
+On a host with Qt 5 development tools and Qt Test installed, run the tests out of tree:
+
+```sh
+mkdir -p /tmp/felisbattery-tests && cd /tmp/felisbattery-tests
+qmake /path/to/FelisBattery/tests/batterymonitor-test.pro && make -j2 && ./tst_batterymonitor
+```
+
+Tests use a temporary simulated power-supply directory, never the live sysfs. Device tests are documented in [the maintenance checklist](docs/maintenance-1.0.1.md).
+
 ## License
 
 Copyright © 2026 Michal Kasík
