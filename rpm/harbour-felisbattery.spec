@@ -1,6 +1,6 @@
 Name:       harbour-felisbattery
 Summary:    Battery and charger diagnostics for Jolla Phone 2026
-Version:    1.0.0
+Version:    1.0.1
 Release:    1
 Group:      Qt/Qt
 License:    GPL-3.0-or-later
@@ -8,6 +8,8 @@ URL:        https://github.com/MiPal666/FelisBattery
 Source0:    %{name}-%{version}.tar.bz2
 
 Requires:   sailfishsilica-qt5 >= 0.10.9
+Requires:   sailjail
+Requires:   sailjail-permissions
 
 BuildRequires:  pkgconfig(sailfishapp) >= 1.0.2
 BuildRequires:  pkgconfig(Qt5Core)
@@ -24,7 +26,7 @@ Other devices are unsupported but may provide basic battery information.
 %autosetup -n %{name}-%{version}
 
 %build
-%qmake5
+%qmake5 FELISBATTERY_BUILD_VERSION=%{version}-%{release}
 %make_build
 
 %install
@@ -36,6 +38,8 @@ desktop-file-install --delete-original \
 
 %files
 %defattr(-,root,root,-)
+%license LICENSE
+%doc README.md
 %{_bindir}/%{name}
 %{_datadir}/%{name}
 %{_datadir}/applications/%{name}.desktop

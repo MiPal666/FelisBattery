@@ -12,4 +12,4 @@ Comment[cs]=Diagnostika baterie a nabíjení
 OrganizationName=cz.feliscatus
 ApplicationName=felisbattery
 Permissions=
-Sandboxing=Disabled
+Sandboxing=Enabled

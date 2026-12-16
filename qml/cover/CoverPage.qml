@@ -14,6 +14,7 @@ CoverBackground {
             width: parent.width
             horizontalAlignment: Text.AlignHCenter
             text: batteryMonitor.summary.capacity || "—"
+                textFormat: Text.PlainText
             color: Theme.highlightColor
             font.pixelSize: Theme.fontSizeHuge
         }
@@ -23,6 +24,7 @@ CoverBackground {
             x: Theme.paddingMedium
             horizontalAlignment: Text.AlignHCenter
             text: batteryMonitor.summary.coverStatus || "—"
+                textFormat: Text.PlainText
             color: Theme.primaryColor
             font.pixelSize: Theme.fontSizeMedium
             wrapMode: Text.WordWrap
@@ -32,6 +34,7 @@ CoverBackground {
             width: parent.width
             horizontalAlignment: Text.AlignHCenter
             text: batteryMonitor.summary.current || "—"
+                textFormat: Text.PlainText
             color: Theme.secondaryColor
             font.pixelSize: Theme.fontSizeSmall
         }
@@ -40,6 +43,7 @@ CoverBackground {
             width: parent.width
             horizontalAlignment: Text.AlignHCenter
             text: batteryMonitor.summary.temperature || "—"
+                textFormat: Text.PlainText
             color: Theme.secondaryColor
             font.pixelSize: Theme.fontSizeSmall
         }

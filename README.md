@@ -2,7 +2,14 @@
 
 FelisBattery is a small native Sailfish OS battery monitor and read-only charging diagnostic utility designed for **Jolla Phone 2026**.
 
-Although it runs without sandboxing, it only reads battery and charging information from the system and does not modify any settings or write to sysfs.
+It only reads battery and charging information from the system and does not modify settings or write to sysfs.
+
+## 1.0.1 (maintenance candidate)
+
+- Missing measurements are displayed as unavailable rather than zero.
+- Refresh every 2 seconds in the foreground, 10 seconds when inactive, and stop when suspended.
+- Technical snapshots are generated on demand; use Refresh to update them. Copied diagnostics omit identifying and unrecognized fields; the local technical page still shows raw driver data.
+- Report and About use the RPM version; the package includes its license and explicit native executable hardening.
 
 ## 1.0.0
 
@@ -78,7 +85,7 @@ The application is read-only. It does not modify charging controls.
 
 ## Sailjail
 
-FelisBattery intentionally uses `Sandboxing=Disabled`. It is a diagnostic utility that reads low-level power-supply information from sysfs.
+The 1.0.1 maintenance candidate enables Sailjail without extra permissions. Access to the four JP2026 power-supply interfaces and clipboard/links must be verified on a real device before release. No global sandbox policy changes are required or proposed.
 
 ## Translations
 

@@ -38,7 +38,7 @@ Page {
 
                 Label {
                     width: parent.width
-                    text: qsTr("Version %1").arg("1.0.0-1")
+                    text: qsTr("Version %1").arg(batteryMonitor.appVersion)
                     horizontalAlignment: Text.AlignHCenter
                     color: Theme.highlightColor
                 }

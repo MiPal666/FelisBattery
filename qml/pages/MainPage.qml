@@ -39,7 +39,7 @@ Page {
             MenuItem {
                 text: qsTr("Copy diagnostics")
                 onClicked: {
-                    Clipboard.text = batteryMonitor.diagnosticReport
+                    Clipboard.text = batteryMonitor.diagnosticReport()
                     page.copied(qsTr("Diagnostics copied"))
                 }
             }
@@ -64,6 +64,7 @@ Page {
                 width: parent.width
                 horizontalAlignment: Text.AlignHCenter
                 text: batteryMonitor.summary.capacity || "—"
+                textFormat: Text.PlainText
                 color: Theme.highlightColor
                 font.pixelSize: Theme.fontSizeHuge
             }
@@ -71,6 +72,7 @@ Page {
                 width: parent.width
                 horizontalAlignment: Text.AlignHCenter
                 text: batteryMonitor.summary.status || "—"
+                textFormat: Text.PlainText
                 color: Theme.primaryColor
                 font.pixelSize: Theme.fontSizeLarge
             }
@@ -78,6 +80,7 @@ Page {
                 width: parent.width
                 horizontalAlignment: Text.AlignHCenter
                 text: batteryMonitor.summary.current || "—"
+                textFormat: Text.PlainText
                 color: Theme.secondaryColor
                 font.pixelSize: Theme.fontSizeMedium
             }

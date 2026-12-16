@@ -20,6 +20,7 @@ Item {
     Label {
         anchors { left: parent.left; right: parent.right; top: labelItem.bottom; topMargin: 1 }
         text: root.value
+        textFormat: Text.PlainText
         color: root.valueColor
         font.pixelSize: Theme.fontSizeSmall
         truncationMode: TruncationMode.Fade

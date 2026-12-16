@@ -2,6 +2,15 @@ TARGET = harbour-felisbattery
 
 CONFIG += sailfishapp c++11 sailfishapp_i18n
 QT += core qml quick
+!isEmpty(FELISBATTERY_BUILD_VERSION): DEFINES += FELISBATTERY_BUILD_VERSION=$FELISBATTERY_BUILD_VERSION
+
+# Preserve SDK flags and explicitly harden the executable.
+QMAKE_CXXFLAGS -= -fstack-protector
+QMAKE_CXXFLAGS_RELEASE -= -fstack-protector
+QMAKE_CXXFLAGS += -fPIC
+QMAKE_CXXFLAGS_RELEASE += -fstack-protector-strong
+QMAKE_CXXFLAGS_DEBUG += -fstack-protector-strong
+QMAKE_LFLAGS += -pie -Wl,-z,relro,-z,now,-z,noexecstack
 
 SOURCES += \
     src/main.cpp \

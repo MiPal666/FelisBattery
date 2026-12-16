@@ -1,3 +1,9 @@
+* Wed Dec 16 2026 Michal Kasik <MiPal666@users.noreply.github.com> - 1.0.1-1
+- Distinguish missing measurements from actual zero values; preserve kernel-reported capacity.
+- Reduce background polling and generate raw diagnostic snapshots on demand.
+- Use package version, privacy-filtered export and plain-text display.
+- Enable Sailjail with no extra permissions (pending device verification), include license and harden native build.
+
 * Sun Dec 06 2026 Michal Kasik <MiPal666@users.noreply.github.com> - 1.0.0-1
 - Update About to the Felis application family style and add author, license and project links.
 - Update Czech localization and build version; battery diagnostics remain unchanged.
